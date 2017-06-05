@@ -19,7 +19,7 @@ docker volume create --name abc
 ```
 
 Volume is used to store abc config files across containers.
-Now `abc` can be ran through Docker like in the following example which start google login.  
+Now `abc` can be ran through Docker like in the following example which starts google login.  
 
 ```sh
 docker run -i --rm -v abc:/root abc login google
