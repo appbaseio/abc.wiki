@@ -10,6 +10,11 @@
 wal_level=logical
 max_replication_slots=1
 ``` 
-3. Create a replication slot for the source database. 
+3. Create a logical replication slot for the source database. ([Logical](https://www.postgresql.org/docs/9.5/static/logicaldecoding-example.html))
+```sql
+select * from pg_create_logical_replication_slot('standby_replication_slot', 'test_decoding');
+SELECT * FROM pg_replication_slots ;
+```
+4. Make sure you see the `database name` in replication slot row. Now update `replication_slot` parameter of pipeline.js to 'standby_replication_slot'
 
 * [Delete Replication slots](https://stackoverflow.com/questions/30854961/)
