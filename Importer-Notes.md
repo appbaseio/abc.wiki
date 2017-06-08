@@ -7,3 +7,6 @@
 wal_level=logical
 max_replication_slots=1
 ``` 
+4. Create a replication slot for the source database. 
+
+* [Delete Replication slots](https://stackoverflow.com/questions/30854961/)
