@@ -13,6 +13,9 @@ To view the complete list of input parameters supported, use -
 abc import --help
 ```
 
+Note that you only need to set the parameters that are required for the source database type. For example, you don't set `replication_slot` when taking CSV as the source. 
+
+
 ### Examples
 
 ```sh
