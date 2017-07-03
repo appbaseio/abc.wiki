@@ -14,7 +14,7 @@ message in
 ```JSON
 {
     "_id": 0,
-    "name": "transporter",
+    "name": "abc",
     "type": "function"
 }
 ```
@@ -27,7 +27,7 @@ pretty({"spaces":0})
 log line
 ```shell
 INFO[0000]
-{"_id":0,"name":"transporter","type":"function"}
+{"_id":0,"name":"abc","type":"function"}
 ```
 
 config
@@ -40,7 +40,7 @@ log line
 INFO[0000]
 {
   "_id":0,
-  "name":"transporter",
+  "name":"abc",
   "type":"function"
 }
 ```

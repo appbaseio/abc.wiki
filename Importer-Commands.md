@@ -3,14 +3,14 @@
 ### init
 
 ```
-transporter init [source adaptor name] [sink adaptor name]
+abc init [source adaptor name] [sink adaptor name]
 ```
 
 Generates a basic `pipeline.js` file in the current directory.
 
 _Example_
 ```
-$ transporter init mongodb elasticsearch
+$ abc init mongodb elasticsearch
 $ cat pipeline.js
 var source = mongodb({
   "uri": "${MONGODB_URI}"
@@ -41,7 +41,7 @@ Edit the `pipeline.js` file to configure the source and sink nodes and also to s
 
 ### about
 
-`transporter about`
+`abc about`
 
 Lists all the adaptors currently available.
 
@@ -61,7 +61,7 @@ Giving the name of an adaptor produces more detail, such as the sample configura
 _Example_
 
 ```
-transporter about postgres
+abc about postgres
 postgres - a postgres adaptor that functions as both a source and a sink
 
  Sample configuration:
@@ -76,7 +76,7 @@ postgres - a postgres adaptor that functions as both a source and a sink
 ### run
 
 ```
-transporter run [-log.level "info"] <application.js>
+abc run [-log.level "info"] <application.js>
 ```
 
 Runs the pipeline script file which has its name given as the final parameter.
@@ -84,7 +84,7 @@ Runs the pipeline script file which has its name given as the final parameter.
 ### test
 
 ```
-transporter test [-log.level "info"] <application.js>
+abc test [-log.level "info"] <application.js>
 ```
 
 Evaluates and connects the pipeline, sources and sinks. Establishes connections but does not run.
@@ -96,25 +96,25 @@ The `xlog` command is useful for inspecting the current state of the commit log.
 It contains 3 subcommands, `current`, `oldest`, and `offset`, as well as 
 a required flag `-log_dir` which should be the path to where the commit log is stored.
 
-***NOTE*** the command should only be run against the commit log when transporter
+***NOTE*** the command should only be run against the commit log when abc
 is not actively running.
 
 ```
-transporter xlog -log_dir=/path/to/dir current
+abc xlog -log_dir=/path/to/dir current
 12345
 ```
 
 Returns the most recent offset appended to the commit log.
 
 ```
-transporter xlog -log_dir=/path/to/dir oldest
+abc xlog -log_dir=/path/to/dir oldest
 0
 ```
 
 Returns the oldest offset in the commit log.
 
 ```
-transporter xlog -log_dir=/path/to/dir show 0
+abc xlog -log_dir=/path/to/dir show 0
 offset    : 0
 timestamp : 2017-05-16 11:00:20 -0400 EDT
 mode      : COPY
@@ -132,7 +132,7 @@ offset. It contains 4 subcommands, `list`, `show`, `mark`, and `delete`, as well
 a required flag `-log_dir` which should be the path to where the commit log is stored.
 
 ```
-transporter offset -log_dir=/path/to/dir list
+abc offset -log_dir=/path/to/dir list
 +------+---------+
 | SINK | OFFSET  |
 +------+---------+
@@ -143,7 +143,7 @@ transporter offset -log_dir=/path/to/dir list
 Lists all consumers and their associated offset in `log_dir`.
 
 ```
-transporter offset -log_dir=/path/to/dir show sink
+abc offset -log_dir=/path/to/dir show sink
 +-------------------+---------+
 |     NAMESPACE     | OFFSET  |
 +-------------------+---------+
@@ -157,14 +157,14 @@ transporter offset -log_dir=/path/to/dir show sink
 Prints out each namespace and its associated offset.
 
 ```
-transporter offset -log_dir=/path/to/dir mark sink 1
+abc offset -log_dir=/path/to/dir mark sink 1
 OK
 ```
 
 Rewrites the namespace offset map based on the provided offset.
 
 ```
-transporter offset -log_dir=/path/to/dir delete sink
+abc offset -log_dir=/path/to/dir delete sink
 OK
 ```
 

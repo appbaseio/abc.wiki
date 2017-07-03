@@ -7,7 +7,7 @@
 * Transformations
 	* [GojaJS](goja)
 	* [Omit](omit)
-	* [Otto](otti)
+	* [Otto](otto)
 	* [Pick](pick)
 	* [Pretty](pretty)
 	* [Rename](rename)
