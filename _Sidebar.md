@@ -2,13 +2,13 @@
 * Appbase
 * Import
 	* [Import command](Import-command)
-	* [Importer](Importer-Commands)
-	* [Notes](Importer-Notes)
+	* [Generic import commands](Importer-Commands)
+	* [Notes on Database Sources](Importer-Notes)
 * Transformations
-	* [GojaJS](transformers/goja)
-	* [Omit](transformers/omit)
-	* [Otto](transformers/otti)
-	* [Pick](transformers/pick)
-	* [Pretty](transformers/pretty)
-	* [Rename](transformers/rename)
-	* [Skip](transformers/skip)
+	* [GojaJS](goja)
+	* [Omit](omit)
+	* [Otto](otti)
+	* [Pick](pick)
+	* [Pretty](pretty)
+	* [Rename](rename)
+	* [Skip](skip)
